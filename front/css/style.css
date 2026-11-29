@@ -414,4 +414,345 @@ footer p {
     flex-direction: column;
     gap: 12px;
   }
+
+/* EVENTS DISCOVERY PAGE */
+
+.events-page {
+  padding-top: 65px;
+  padding-bottom: 90px;
+}
+
+.events-header {
+  margin-bottom: 40px;
+}
+
+.events-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  margin-bottom: 12px;
+}
+
+.events-header h1 span {
+  color: var(--primary);
+}
+
+.events-header p {
+  color: var(--muted);
+}
+
+.event-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.3fr;
+  gap: 12px;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  margin-bottom: 45px;
+}
+
+.event-filters input,
+.event-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: white;
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+}
+
+.event-filters input:focus,
+.event-filters select:focus {
+  border-color: var(--primary);
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.results-heading h2 {
+  font-family: var(--font-heading);
+  font-size: 25px;
+}
+
+.results-heading span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 850px) {
+  .event-filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .event-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .events-header h1 {
+    letter-spacing: -2px;
+  }
+}
+
+
+/* ========================================
+   EVENT DETAILS
+   ======================================== */
+
+.event-details-page {
+  padding-top: 35px;
+  padding-bottom: 90px;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.event-cover {
+  height: 390px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 45px;
+}
+
+.event-cover img {
+  height: 100%;
+}
+
+.event-cover .event-category {
+  top: 25px;
+  left: 25px;
+}
+
+.event-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 55px;
+  align-items: start;
+}
+
+.event-main-info h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -2px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.event-description {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 700px;
+  margin-bottom: 40px;
+}
+
+.event-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.info-item {
+  padding: 20px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+}
+
+.info-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.info-item strong {
+  font-size: 14px;
+}
+
+/* REGISTRATION CARD */
+
+.registration-card {
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 110px;
+}
+
+.registration-price {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 800;
+  margin: 15px 0 5px;
+}
+
+.registration-price span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.availability {
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.capacity-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 10px;
+  margin: 15px 0 25px;
+  overflow: hidden;
+}
+
+.capacity-bar div {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.registration-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.registration-card label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.registration-card input {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.registration-card input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.registration-card button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.registration-card button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.registration-note {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 17px;
+}
+
+#registration-message {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.not-found {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.not-found h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.not-found p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+@media (max-width: 850px) {
+  .event-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .registration-card {
+    position: static;
+  }
+
+  .event-cover {
+    height: 280px;
+  }
+}
+
+@media (max-width: 550px) {
+  .event-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-cover {
+    height: 220px;
+  }
+}
+
+.event-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #635BFF, #B7A9FF);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px;
+}
+
+.event-card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card-image .event-category {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+
 }

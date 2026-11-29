@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Dashboard — Evently</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo">evently<span>.</span></a>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="active">▦ Overview</a>
+      <a href="#my-events">▣ My events</a>
+      <a href="#registrations">♧ Registrations</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="index.html">← Back to website</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <span class="eyebrow">ORGANIZER WORKSPACE</span>
+        <h1>Dashboard</h1>
+        <p>Manage your events and track their performance.</p>
+      </div>
+
+      <button class="primary-button" id="create-event-btn">
+        + Create event
+      </button>
+    </header>
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <span>Total events</span>
+        <strong id="total-events">0</strong>
+        <small>Events created</small>
+      </article>
+
+      <article class="stat-card">
+        <span>Total registrations</span>
+        <strong id="total-registrations">0</strong>
+        <small>Across all events</small>
+      </article>
+
+      <article class="stat-card">
+        <span>Available seats</span>
+        <strong id="available-seats">0</strong>
+        <small>Remaining capacity</small>
+      </article>
+
+      <article class="stat-card">
+        <span>Potential revenue</span>
+        <strong id="total-revenue">€0</strong>
+        <small>Based on registrations</small>
+      </article>
+
+    </section>
+
+    <section class="dashboard-section" id="my-events">
+
+      <div class="dashboard-section-heading">
+        <div>
+          <h2>Your events</h2>
+          <p>Manage all your published events.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="events-table">
+          <thead>
+            <tr>
+              <th>EVENT</th>
+              <th>DATE</th>
+              <th>REGISTRATIONS</th>
+              <th>STATUS</th>
+              <th>PRICE</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-events"></tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <section class="dashboard-section" id="registrations">
+      <div class="dashboard-section-heading">
+        <div>
+          <h2>Recent registrations</h2>
+          <p>Latest attendee activity.</p>
+        </div>
+      </div>
+
+      <div class="registrations-placeholder">
+        <div class="placeholder-icon">♧</div>
+        <h3>No registration records yet</h3>
+        <p>Real attendee records will appear here once we connect the database.</p>
+      </div>
+    </section>
+
+  </main>
+
+<!-- CREATE / EDIT EVENT MODAL -->
+
+<div class="modal-overlay" id="event-modal" hidden>
+  <div class="event-modal">
+
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">EVENT MANAGEMENT</span>
+        <h2 id="modal-title">Create an event</h2>
+      </div>
+
+      <button type="button" class="close-modal" id="close-modal">
+        &times;
+      </button>
+    </div>
+
+    <form id="event-form">
+
+      <input type="hidden" id="event-id">
+
+      <div class="form-group">
+        <label for="event-title">Event title *</label>
+        <input id="event-title" required maxlength="100"
+          placeholder="e.g. Paris Tech Summit">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="event-category">Category *</label>
+          <select id="event-category" required>
+            <option value="">Select category</option>
+            <option>Technology</option>
+            <option>Music</option>
+            <option>Business</option>
+            <option>Art & Culture</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="event-price">Ticket price (€) *</label>
+          <input id="event-price" type="number" min="0" step="0.01"
+            required value="0">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="event-date">Date *</label>
+          <input id="event-date" type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="event-time">Time *</label>
+          <input id="event-time" type="time" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="event-location">City *</label>
+          <input id="event-location" required placeholder="Paris">
+        </div>
+
+        <div class="form-group">
+          <label for="event-venue">Venue *</label>
+          <input id="event-venue" required placeholder="Event venue">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="event-capacity">Capacity *</label>
+          <input id="event-capacity" type="number" min="1"
+            required value="100">
+        </div>
+
+        <div class="form-group">
+          <label for="event-duration">Duration</label>
+          <input id="event-duration" placeholder="1 day">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="event-organizer">Organizer *</label>
+        <input id="event-organizer" required placeholder="Your organization">
+      </div>
+
+      <div class="form-group">
+        <label for="event-image">Cover image URL</label>
+        <input id="event-image" type="url"
+          placeholder="https://example.com/image.jpg">
+      </div>
+
+      <div class="form-group">
+        <label for="event-description">Description *</label>
+        <textarea id="event-description" rows="4" required
+          placeholder="Describe your event..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancel-modal">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-button" id="save-event">
+          Create event
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

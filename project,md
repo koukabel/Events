@@ -1,0 +1,96 @@
+Evently — Project Status & Handover
+Project overview
+
+Event management platform inspired by Ticketleap. Frontend: HTML, CSS, JavaScript. Repository: GitHub. Development environment: GitHub Codespaces.
+
+Current architecture
+Frontend: GitHub Codespaces.
+Backend: Scaleway Serverless Functions.
+Database: Scaleway Serverless SQL (PostgreSQL).
+Database region: Paris (fr-par).
+Scaleway Function
+
+Name: evently-api
+
+Function ID: 2882ef08-c6d7-454f-8f23-d0efcfe872cf
+
+Endpoint: https://eventlyapi4wma4jh3-fct-epic-margulis.functions.fnc.fr-par.scw.cloud
+
+Working endpoints:
+
+GET /events
+GET /events/1
+GET /events/999 (404 expected)
+PostgreSQL database
+
+Name: evently-db
+
+Host: b4c1bdec-b672-4a6e-85b6-afeda944f019.pg.sdb.fr-par.scw.cloud
+
+Port: 5432
+
+Database: evently-db
+
+Username and password must be retrieved from Scaleway Console.
+
+Expected Function environment variables:
+
+PGUSER
+PGPASSWORD
+PGHOST
+PGPORT
+PGDATABASE
+PGSSLMODE=require
+
+Never commit database credentials.
+
+Current sample events
+Paris Tech Summit 2026 — Technology — 12 December 2026 — Paris — €49
+Creative Minds Festival — Art & Culture — 18 December 2026 — Lyon — €25
+The Startup Experience — Business — 9 January 2027 — Lille — €35
+Frontend structure
+
+frontend/
+
+index.html
+events.html
+event.html
+dashboard.html
+css/
+js/
+api.js
+events.js
+event.js
+
+backend/
+
+api/
+workers/
+database/
+Completed
+Initial frontend structure and pages.
+Scaleway Function created and deployed.
+GET /events working.
+GET /events/:id working.
+404 handling tested.
+Event details page adapted to consume the API.
+Events discovery page integration started.
+Next steps
+Configure PostgreSQL environment variables in Scaleway Function.
+Install the Node.js pg package in backend/api/events.
+Implement PostgreSQL connection pooling.
+Add GET /db-health endpoint.
+Create events and registrations tables.
+Migrate sample events into PostgreSQL.
+Implement full CRUD API.
+Implement persistent event registrations.
+Connect organizer dashboard to the API.
+Add validation, security and monitoring.
+Budget
+
+Target infrastructure budget: €10/month.
+
+Prefer Serverless SQL with scale-to-zero and avoid permanently running compute resources.
+
+Important development rule
+
